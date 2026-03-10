@@ -38,7 +38,7 @@ const Dashboard = () => {
 
     const stats = [
         { icon: ShoppingCart, label: 'Cart Items', value: cartCount, color: '#ec4899', bg: '#fce7f3' },
-        { icon: TrendingUp, label: 'Cart Value', value: `Rs. ${cartTotal.toFixed(0)}`, color: '#8b5cf6', bg: '#ede9fe' },
+        { icon: TrendingUp, label: 'Cart Value', value: `Rs. ${Math.round(cartTotal * 84)}`, color: '#8b5cf6', bg: '#ede9fe' },
         { icon: Package, label: 'Unique Products', value: cart.length, color: '#f59e0b', bg: '#fef3c7' },
         { icon: User, label: 'Member Status', value: 'Gold', color: '#10b981', bg: '#d1fae5' },
     ];
