@@ -1,16 +1,101 @@
-# React + Vite
+# GlowShop – Authentication-Based E-Commerce Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive E-Commerce web application built as a React technical challenge. This project demonstrates a full frontend authentication flow, session management, and cart functionality using **React**, **Tailwind CSS**, and **LocalStorage** for data persistence.
 
-Currently, two official plugins are available:
+**Live Demo:** [glowshop-kappa.vercel.app](https://glowshop-kappa.vercel.app/login)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔐 Authentication & Session
 
-## Expanding the ESLint configuration
+* **User Registration:** Securely stores user credentials in `localStorage`.
+* **Secure Login:** Validates credentials and initializes a protected session.
+* **Time-Bound Sessions:** Mandatory **5-minute session limit**. Users are automatically logged out after the timer expires to ensure security.
+* **Route Protection:** Unauthorized users are restricted from accessing the Dashboard, Products, or Profile pages.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🛍️ E-Commerce Experience
+
+* **Product Catalog:** Fetches real-time data from the **Fake Store API / DummyJSON**.
+* **Responsive Grid:** Optimized layout for Mobile, Tablet, and Desktop views.
+* **Advanced Cart Management:** * Add/Remove items.
+* Prevent duplicate entries.
+* Dynamic quantity adjustment.
+* Real-time subtotal and total calculations.
+
+
+
+### 👤 User Management
+
+* **Profile Dashboard:** View current account details.
+* **Edit Profile:** Ability to update Name, Email, and Password with instant persistence.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Frontend Library:** [React.js](https://reactjs.org/) (Vite)
+* **Styling:** [Tailwind CSS](https://tailwindcss.com/) (Utility-first CSS)
+* **Routing:** [React Router v6](https://reactrouter.com/)
+* **State Management:** React Hooks (`useState`, `useEffect`, `useContext`)
+* **API:** [Fake Store API](https://fakestoreapi.com/)
+* **Deployment:** [Vercel](https://vercel.com/)
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+├── components/        # Reusable UI (Navbar, Sidebar, ProductCard, Loader)
+├── context/           # AuthContext and CartContext for global state
+├── hooks/             # Custom hooks (useAuth, useCart)
+├── pages/             # Page components (Login, Register, Dashboard, Products, Cart)
+├── services/          # API calling logic
+├── utils/             # Session timers and localStorage helpers
+└── App.jsx            # Routing and Provider wrapping
+
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository:**
+```bash
+git clone https://github.com/your-username/glowshop.git
+cd glowshop
+
+```
+
+
+2. **Install dependencies:**
+```bash
+npm install
+
+```
+
+
+3. **Start the development server:**
+```bash
+npm run dev
+
+```
+
+
+4. **Build for production:**
+```bash
+npm run build
+
+```
+
+
+
+---
+
+## 📝 Implementation Details
+
+* **No Backend:** All data (users and cart state) is managed via `localStorage`.
+* **UI/UX:** Focus on clean typography, consistent spacing, and loading states to handle asynchronous API data.
+* **Scalability:** Logic is separated from the UI using custom hooks and context providers to avoid prop-drilling.
